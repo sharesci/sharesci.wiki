@@ -12,6 +12,8 @@ query.
 
 ## Optimization
 
+The code for this algorithm can be found in `optimize_query_weights.py`.
+
 Formally, we define a query function _Q(q; θ)_ that takes a query string _q_
 and a set of parameters _θ_ and outputs a set of documents and their
 similarity scores. In this case, _θ_ is the set of weights on the title,
@@ -42,4 +44,12 @@ code). We repeat this process (generating children from _S_, evaluating them,
 and picking the fittest _k_) for _N_ iterations (_N_=10 in the code). Finally,
 the fittest parameters from the final iteration are the result.
 
-The code for this algorithm can be found in `optimize_query_weights.py`.
+
+### The Eval function
+
+To evaluate the fitness of a given set of parameters θ, we first run _Q(q; θ)_ for each query _q_ in the mapping set _M_ and take the top 20 results of each. For each query, we count the number of true relevant results (that _q_ is mapped to by _M_) that appear in the top 20 scoring results given by _Q(q; θ)_. We sum these counts over each query to obtain the fitness score. In essence, the score represents what is more commonly referred to as the _recall_, the number of correct answers given, regardless of how many false positives appear in the results. We do not measure the _precision_, which does penalize false positives, because we do not know with certainty that our judged results represent _all_ the relevant answers to a query from our dataset, simply because our dataset is so large.
+
+
+### The ChildParameters function
+
+We use a very simple approach to generate child parameters. Given a set of parameters _θ_, each individual weight _w_ is adjusted according to the rule _w_ = _w + random(-η, η) * w_, where _η_ is the step size, equal to 0.3 in our code. Adjusting all the weights of _θ_ in this way produces one set of child parameters, and we repeat this process on _θ_ five times to obtain a set of sets of child parameters.
