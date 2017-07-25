@@ -12,34 +12,34 @@ query.
 
 ## Optimization
 
-Formally, we define a query function $Q(q; \theta)$ that takes a query string $q$
-and a set of parameters $\theta$ and outputs a set of documents and their
-similarity scores. In this case, $theta$ is the set of weights on the title,
-author, abstract, and full text field scores. We can optimize $Q$ with respect
-to $\theta$ using a simple evolutionary algorithm.
+Formally, we define a query function _Q(q; θ)_ that takes a query string _q_
+and a set of parameters _θ_ and outputs a set of documents and their
+similarity scores. In this case, _θ_ is the set of weights on the title,
+author, abstract, and full text field scores. We can optimize _Q_ with respect
+to _θ_ using a simple evolutionary algorithm.
 
-Our algorithm starts with a mapping table $M$ that maps a set of queries to
+Our algorithm starts with a mapping table _M_ that maps a set of queries to
 their respective sets of relevant documents, as judged by a human. We
-additionally define an $Eval(Q, \theta)$ function that returns a fitness score
-for a given set of parameters, and a $ChildParameters(\theta)$ function that
-returns a set of new parameter sets, based on $\theta$. Finally, we maintain a
-set $S$ of sets of _seed parameters_, which initially contains a single set of
+additionally define an _Eval(Q, θ)_ function that returns a fitness score
+for a given set of parameters, and a _ChildParameters(θ)_ function that
+returns a set of new parameter sets, based on _θ_. Finally, we maintain a
+set _S_ of sets of _seed parameters_, which initially contains a single set of
 random parameters.
 
-The core algorithm works as follows: For each $\theta \in S$, we call
-$ChildParameters(\theta)$, and we put all the resulting child parameters into a
-set $C$ of _candidate parameters_. Formally, we write this as:
+The core algorithm works as follows: For each ![\theta \in S](http://mathurl.com/y9v6qpff.png), we call
+_ChildParameters(θ)_, and we put all the resulting child parameters into a
+set _C_ of _candidate parameters_. Formally, we write this as:
 
 ![equation](http://mathurl.com/ybo77nxn.png)
 
-Note the initialization of $C$ to $S$. This becomes important when candidates
+Note the initialization of _C_ to _S_. This becomes important when candidates
 are being evaluated, as it is possible that no children are better than the seed
 parameters, so we must include seed parameters in the evaluation to check.
 
-We then call $Eval(Q, \theta)$ for each $\theta \in C$ and pick the fittest $k$
-parameter sets as the new $S$, where $k$ is an integer constant ($k=3$ in the
-code). We repeat this process (generating children from $S$, evaluating them,
-and picking the fittest $k$) for $N$ iterations ($N=10$ in the code). Finally,
+We then call _Eval(Q, θ)_ for each ![\theta \in C](http://mathurl.com/y9b7soc4.png) and pick the fittest _k_
+parameter sets as the new _S_, where _k_ is an integer constant (_k=3_ in the
+code). We repeat this process (generating children from _S_, evaluating them,
+and picking the fittest _k_) for _N_ iterations (_N=10_ in the code). Finally,
 the fittest parameters from the final iteration are the result.
 
 The code for this algorithm can be found in `optimize_query_weights.py`.
