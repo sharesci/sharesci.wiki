@@ -30,16 +30,16 @@ The core algorithm works as follows: For each ![\theta \in S](http://mathurl.com
 _ChildParameters(θ)_, and we put all the resulting child parameters into a
 set _C_ of _candidate parameters_. Formally, we write this as:
 
-![equation](http://mathurl.com/ybo77nxn.png)
+![C := S \cap \left\{ChildParameters(\theta)\ \forall \theta \in S\right\}](http://mathurl.com/ybo77nxn.png)
 
 Note the initialization of _C_ to _S_. This becomes important when candidates
 are being evaluated, as it is possible that no children are better than the seed
 parameters, so we must include seed parameters in the evaluation to check.
 
 We then call _Eval(Q, θ)_ for each ![\theta \in C](http://mathurl.com/y9b7soc4.png) and pick the fittest _k_
-parameter sets as the new _S_, where _k_ is an integer constant (_k=3_ in the
+parameter sets as the new _S_, where _k_ is an integer constant (_k_=3 in the
 code). We repeat this process (generating children from _S_, evaluating them,
-and picking the fittest _k_) for _N_ iterations (_N=10_ in the code). Finally,
+and picking the fittest _k_) for _N_ iterations (_N_=10 in the code). Finally,
 the fittest parameters from the final iteration are the result.
 
 The code for this algorithm can be found in `optimize_query_weights.py`.
