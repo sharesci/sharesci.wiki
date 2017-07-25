@@ -30,7 +30,7 @@ The core algorithm works as follows: For each $\theta \in S$, we call
 $ChildParameters(\theta)$, and we put all the resulting child parameters into a
 set $C$ of _candidate parameters_. Formally, we write this as:
 
-![equation](http://mathurl.com/render.cgi?C%20%3A%3D%20S%20%5Ccap%20%5Cleft%5C%7BChildParameters%28%5Ctheta%29%5C%20%5Cforall%20%5Ctheta%20%5Cin%20S%5Cright%5C%7D%5Cnocache)
+![equation](http://mathurl.com/ybo77nxn.png)
 
 Note the initialization of $C$ to $S$. This becomes important when candidates
 are being evaluated, as it is possible that no children are better than the seed
