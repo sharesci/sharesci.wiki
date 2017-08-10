@@ -3,8 +3,8 @@
 
 ## Intro
 
-The search engine has a number of parameters, which we optimize for this
-dataset. The title, author, abstract, and full text of each document are stored
+The search engine has a number of parameters, which we optimize for our
+dataset. The title, author, abstract (or journal for the Cranfield dataset), and full text of each document are stored
 and queried separately in the database. When performing a query, the scores for
 each sub-document (title, author, etc) are combined using a weighted sum. It is
 these weights that are optimized to obtain the best balance for the average
