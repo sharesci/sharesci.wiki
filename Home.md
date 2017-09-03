@@ -1,1 +1,1 @@
-Welcome to the sharesci wiki! There isn't much here right now, except for some explanation of the query parameter optimizer.
+Welcome to the sharesci wiki! If you're new, you'll probably want to take a look at the [setup](Setup) page.
