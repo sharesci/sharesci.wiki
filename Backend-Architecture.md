@@ -1,4 +1,3 @@
-# Backend Architecture
 
 ## Directory Structure
 The backend code is split into two parts: The routes and the controllers.
