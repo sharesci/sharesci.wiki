@@ -7,15 +7,16 @@ appropriate controller based on the URL the user requested. The controllers,
 which live in the `sharesci/controllers` directory, have the code for actually
 implementing the site's features. The easiest way to understand how all this is
 put together is probably to just take a look inside `sharesci/server.js` and
-trace through what happens when the user requests a particular URL. In essence,
-if the user requested `/api/v1/users/johnsmith` (where `johnsmith` is
-a username), the routing code in `sharesci/server.js` would call the router at
+trace through what happens when the user requests a particular URL. For completeness, though, here is a basic example:
+
+Suppose the user requested `/api/v1/users/johnsmith`, where `johnsmith` is
+a username. The routing code in `sharesci/server.js` would call the router at
 `sharesci/routes/index.js`, which would call the sub-router at
 `sharesci/routes/api/index.js`, and so on until the request reached the router
 at `sharesci/routes/api/v1/users/index.js`. This router knows how to handle the
 requested URL, so it would parse out the final `johnsmith` and pass it as an
 argument to the appropriate controller. In this case, the request is supposed
-to get the user's information, so the router would call the `getUserInfo`
+to get the user's information, so the router would call the `getUserInfo()`
 function in `sharesci/controllers/api/v1/users/index.js`.
 
 The main advantage of this structure is that it separates routing from the
