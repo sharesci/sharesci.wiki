@@ -1,6 +1,4 @@
 
-# Query weight optimization
-
 ## Intro
 
 The search engine has a number of parameters, which we optimize for our
