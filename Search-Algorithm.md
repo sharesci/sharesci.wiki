@@ -1,4 +1,3 @@
-# Search Engine
 
 **PLEASE NOTE: We are currently using the Cranfield collection as our experimental dataset, and the harvesting/preprocessing steps for that dataset differ slightly from the steps for arXiv. See the [Cranfield notes](https://github.com/sharesci/sharesci/wiki/Cranfield-Notes) for more details.**
 
