@@ -1,4 +1,3 @@
-# Cranfield Notes
 
 We use the Cranfield collection for testing our search engine, because it provides a set of judged queries for consistent scoring of our algorithm, and it is smaller and therefore easier to quickly test new approaches. The search engine setup for Cranfield works in almost the same way as the normal search engine approach, but harvesting and preprocessing differ slightly.
 
