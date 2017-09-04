@@ -1,0 +1,1 @@
+We harvest arXiv documents using OAI-PMH. The script used for this can be found under `sharesci/scrips/harvest_arxiv.js`. Running `nodejs harvest_arxiv.js` will automatically start downloading metadata and adding it to MongoDB.
