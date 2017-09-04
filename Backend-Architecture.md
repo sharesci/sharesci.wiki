@@ -55,4 +55,13 @@ Initially, we populate the database with articles from arXiv and (possibly in th
 
 User account information is managed in PostgreSQL. It is a simple account system at the moment, with just a few fields like username, email, first name, last name, etc. Passwords are stored securely via salting and hashing. The REST endpoints corresponding to users are as one would expect: There is login, logout, create account, change password, etc.
 
-A main point of note is that the login system uses session-based authentication. This isn't the best design for a REST API, so alternatives are probably worth investigating.
+A main point of note is that the login system uses session-based authentication. This isn't the best design for a REST API, so alternatives are probably worth investigating. There is also an option to log in with ORCID, but it basically serves as a password replacement right now and still uses the sessions under the hood.
+
+### Article Search
+
+Currently searches for articles use MongoDB's built-in search capabilities. This works reasonably well, but has some disadvantages:
+- it can be quite slow (several seconds per query)
+- Mongo only allows one text index per collection, so all the text fields are lumped into one index, making granular searches difficult
+- Mongo's search is a general text search, and not optimized specifically for searching research papers
+
+For these reasons, we have begun developing a custom search engine to better meet our needs, and also go beyond mere search to enable document clustering and personalized recommendations. It is not yet integrated into the site, but the files can be found in the `sharesci/script` folder. There are also articles on this wiki describing the basic [search algorithm](Search-Algorithm), some [improvements](Query-Parameter-Optimization) we've made, and the [reduced dataset](Cranfield-Notes) we're testing on before we start indexing full arXiv papers.
