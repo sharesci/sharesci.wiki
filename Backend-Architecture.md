@@ -40,3 +40,19 @@ Converting to YAML for editing may be easier, but it's up to personal
 preference. Just remember to convert back to JSON when you're done.
 
 
+## Main Features
+
+### Article Storage
+
+The metadata for all the articles on the site are stored in MongoDB (DB name `sharesci`). Not all articles have a full-text PDF available, but those that do will have a "file" property with the name of the file on disk that the PDF resides in. All the files are stored in the `sharesci/uploads` directory. The REST API itself for article management is relatively simple: Retrieving an article simply fetches the requested info from MongoDB, and possibly gets the file from the upload folder as well. Adding an article adds metadata to MongoDB and possibly puts a new file in the upload folder.
+
+When an article is uploaded multiple times, old copies are not deleted. Instead, each new upload creates a new "version" in the database. This is inspired by arXiv, which uses a versioning system as well so that anything uploaded is preserved forever.
+
+Initially, we populate the database with articles from arXiv and (possibly in the future) other data sources. More information on this can be found on the [ArXiv Harvesting page](ArXiv-Harvesting).
+
+
+### User Accounts and Authentication
+
+User account information is managed in PostgreSQL. It is a simple account system at the moment, with just a few fields like username, email, first name, last name, etc. Passwords are stored securely via salting and hashing. The REST endpoints corresponding to users are as one would expect: There is login, logout, create account, change password, etc.
+
+A main point of note is that the login system uses session-based authentication. This isn't the best design for a REST API, so alternatives are probably worth investigating.
