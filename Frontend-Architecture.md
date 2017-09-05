@@ -9,7 +9,13 @@ We are following the recommended angular 2 style guide to structure the client-s
 
 ## Components
 Our application is a single page application. All the views are part of a single HTML page, and the view is dynamically updated as user interacts with the application. The application has total of seven views and each view is controlled by a separate angular component and styled by a separate stylesheet. All the components are listed below.
-1. Home      2. Login     3. Account     4. Search-Results     5. Article     6. Upload     7.Create-Account
+1. Home
+2. Login
+3. Account
+4. Search-Results
+5. Article
+6. Upload
+7.Create-Account
 Besides the seven main component listed above, we also have a navbar component which is used by all the main components.
 
 ## Services
