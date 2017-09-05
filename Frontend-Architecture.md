@@ -15,7 +15,8 @@ Our application is a single page application. All the views are part of a single
 4. Search-Results
 5. Article
 6. Upload
-7.Create-Account
+7.Create-Account 
+
 Besides the seven main component listed above, we also have a navbar component which is used by all the main components.
 
 ## Services
