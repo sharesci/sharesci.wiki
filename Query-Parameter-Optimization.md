@@ -8,8 +8,6 @@ each sub-document (title, author, etc) are combined using a weighted sum. It is
 these weights that are optimized to obtain the best balance for the average
 query.
 
-The code for weight optimization is in `sharesci/script/custom_search/optimize_query_weights.py`.
-
 ## Optimization
 
 The code for this algorithm can be found in `optimize_query_weights.py`.
