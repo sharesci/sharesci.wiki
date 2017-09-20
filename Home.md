@@ -1,1 +1,1 @@
-Welcome to the sharesci wiki! If you're new, you'll probably want to take a look at the [setup](Server-Setup) page. If you're not new, you probably already know what you want to look at, so you can just select it from the sidebar.
+Welcome to the sharesci wiki! If you're new, you'll probably want to take a look at the [setup](https://github.com/sharesci/sharesci/wiki/Server-Setup) page. If you're not new, you probably already know what you want to look at, so you can just select it from the sidebar.
