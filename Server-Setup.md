@@ -39,3 +39,8 @@ There are a couple settings you might want to change to make the server easier t
 Also look in `sharesci/server.js`, which starts up the server. It has the port numbers that the server tries to run on, so you can tweak those if you want to test on a nonstandard port.
 
 The `sharesci/util/sharesci-pg-db.js` file contains connection info for the PostgreSQL database, which you can change if you want to change the DB name, DB user name, or DB user password. Unfortunately, changing MongoDB connection options is not so easy, as it is duplicated in all the files that use MongoDB. It would be good to refactor this to make the MongoDB settings as easy to change as the PostgreSQL ones.
+
+
+## Next Steps
+
+Now that you (hopefully) have the server up and running, you may want to try running some [tests](https://github.com/sharesci/sharesci/wiki/Testing) to make sure you did everything correctly, or read more about how the [backend](https://github.com/sharesci/sharesci/wiki/Backend-Architecture) and [frontend](https://github.com/sharesci/sharesci/wiki/Frontend-Architecture) code works.
