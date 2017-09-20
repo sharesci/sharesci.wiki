@@ -1,2 +1,1 @@
-
-Postman tests for the REST API are located in `sharesci/tests/postman/sharesci_tests.postman_collection.json`.
+We haven't been very thorough about unit testing thus far, but we do at least have tests for the REST API. Postman tests for the REST API are located in `sharesci/tests/postman/sharesci_tests.postman_collection.json`, so you should be able to simply import that file into Postman and run the tests.
