@@ -22,6 +22,8 @@ Just `cd` into the directory you want the server to be based in and run:
 ```
 git clone https://github.com/sharesci/sharesci.git ./worktree
 cd worktree
+git checkout devel
+export DO_DATABASE_SETUP=YES
 sudo ./scripts/start_server.sh
 ```
 
